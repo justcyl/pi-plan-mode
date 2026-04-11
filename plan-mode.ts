@@ -119,7 +119,7 @@ export default function planModeExtension(pi: ExtensionAPI): void {
 	});
 
 	// Tab shortcut to toggle plan mode
-	pi.registerShortcut("tab", {
+	pi.registerShortcut("alt+p", {
 		description: "Toggle plan mode",
 		handler: async (ctx) => {
 			planModeEnabled = !planModeEnabled;

@@ -1,34 +1,33 @@
 # @justcyl/pi-plan-mode
 
-Plan mode extension for [pi](https://github.com/badlogic/pi): a toggleable read-only mode that blocks write/edit tools.
+Plan mode extension for [pi](https://github.com/badlogic/pi): a toggleable read-only exploration mode with plan tracking and execution workflow.
 
-Forked from [qmx/pi-plan-mode](https://github.com/qmx/pi-plan-mode) with the following changes:
+Forked from [qmx/pi-plan-mode](https://github.com/qmx/pi-plan-mode), rewritten to align with the [official plan-mode example](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent/examples/extensions/plan-mode) with one key difference:
 
-- **Alt+P shortcut**: Press `Alt+P` in the input to toggle plan mode (in addition to `/plan` command)
-- **No `setActiveTools`**: Relies solely on `tool_call` event interception to block writes, avoiding cache invalidation issues when other extensions also manage active tools
+- **No `setActiveTools`**: write/edit blocking is done via `tool_call` event interception, which avoids conflicts with other extensions that also manage the active tool list
 
 ## Features
 
-- **Alt+P toggle**: Press `Alt+P` to switch between plan mode and normal mode
-- **`/plan` command**: Alternative toggle via slash command
-- **Blocks write/edit tools**: When active, `write` and `edit` tools are blocked via event interception
-- **Smart bash filtering**: Safe commands allowed, mutating commands reviewed by AI
-- **Git command protection**: Mutating git commands (`commit`, `push`, `pull`, `merge`, etc.) are blocked
-- **Status indicator**: Shows "⚠️ planning" in the UI when active
-- **Session persistence**: Plan mode state survives session resume
-- **Bash override memory**: Approved commands are remembered within a session
+- **`Ctrl+Alt+P` / `/plan`**: Toggle plan mode on/off
+- **`--plan` flag**: `pi --plan` starts in plan mode
+- **Blocks write/edit tools**: Intercepted at execution layer, not tool list level
+- **Bash safety**: Commands checked against destructive/safe pattern lists
+- **Todo extraction**: Parses numbered steps from `Plan:` sections in LLM output
+- **Execution tracking**: `[DONE:n]` markers update progress widget in real time
+- **Post-plan menu**: Choose to execute, refine, or stay in plan mode
+- **`/todos` command**: View current plan steps and completion state
+- **Status indicator**: Footer shows `⏸ plan` or `📋 n/m` progress
+- **Session persistence**: Plan state and todo progress survive session resume
 
-## Quick Start
+## Workflow
 
-1. Press `Alt+P` or type `/plan` to enable plan mode
-2. Explore the codebase with read-only tools
-3. Press `Alt+P` or type `/plan` again to disable
+1. `Ctrl+Alt+P` or `/plan` to enter plan mode
+2. Ask the agent to analyze a task — it will output a numbered `Plan:` section
+3. Choose **Execute**, **Refine**, or **Stay in plan mode**
+4. During execution, completed steps are tracked via `[DONE:n]` tags
+5. Widget shows real-time ☑/☐ progress until all steps complete
 
 ## Installation
-
-```
-npm:@justcyl/pi-plan-mode
-```
 
 Add to your pi `settings.json`:
 

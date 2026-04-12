@@ -7,10 +7,11 @@
     "url": "https://github.com/justcyl/pi-plan-mode"
   },
   "type": "module",
-  "main": "./plan-mode.ts",
-  "types": "./plan-mode.ts",
+  "main": "./index.ts",
+  "types": "./index.ts",
   "files": [
-    "plan-mode.ts",
+    "index.ts",
+    "utils.ts",
     "README.md"
   ],
   "keywords": [
@@ -21,7 +22,7 @@
   ],
   "pi": {
     "extensions": [
-      "./plan-mode.ts"
+      "./index.ts"
     ]
   },
   "scripts": {
